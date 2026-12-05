@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Sushi site
+- Catalog data (combos, products, delivery fee) lives in src/lib/sushi-data.ts; why: one source for hero and menu.
+- Cart is client state in src/lib/cart.tsx persisted to localStorage; orders are not stored yet; why: first version without backend.
+- Hero themes per combo are applied as CSS variables (--h-*) on the hero section; why: lets each combo recolor everything with one switch.
+- Media images sit on pure black and use mix-blend-screen + radial masks to float over dark backgrounds; the site stays dark theme.

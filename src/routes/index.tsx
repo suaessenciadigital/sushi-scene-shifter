@@ -1,23 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CartProvider } from "@/lib/cart";
+import { Header } from "@/components/sushi/Header";
+import { Hero } from "@/components/sushi/Hero";
+import { Menu } from "@/components/sushi/Menu";
+import { Sections } from "@/components/sushi/Sections";
+import { CartDrawer } from "@/components/sushi/CartDrawer";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Kaizen Sushi — Delivery de sushi" },
+      { name: "description", content: "Combos de sushi preparados na hora e entregues em até 45 minutos." },
+      { property: "og:title", content: "Kaizen Sushi — Delivery de sushi" },
+      { property: "og:description", content: "Combos de sushi preparados na hora e entregues em até 45 minutos." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <CartProvider>
+      <Header />
+      <main>
+        <Hero />
+        <Menu />
+        <Sections />
+      </main>
+      <CartDrawer />
+    </CartProvider>
   );
 }
