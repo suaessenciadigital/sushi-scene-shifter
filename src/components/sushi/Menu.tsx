@@ -2,10 +2,15 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { brl, categories, products } from "@/lib/sushi-data";
 import { useCart } from "@/lib/cart";
+import { useQuery } from "@tanstack/react-query";
+import { dbProductsQuery } from "@/lib/site-data";
+import fallback from "@/assets/f-maki.jpg";
 
 export function Menu() {
   const [cat, setCat] = useState("Combos");
   const { add } = useCart();
+  const { data: extra = [] } = useQuery(dbProductsQuery);
+  const all = [...extra.map((p) => ({ id: p.id, name: p.name, desc: p.description, price: Number(p.price), category: p.category, image: p.image_url ?? fallback })), ...products];
   return (
     <section id="cardapio" className="mx-auto max-w-7xl px-6 py-24">
       <p className="text-xs uppercase tracking-[0.4em] text-primary">Cardápio</p>
@@ -16,7 +21,7 @@ export function Menu() {
         ))}
       </div>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {products.filter((p) => p.category === cat).map((p) => (
+        {all.filter((p) => p.category === cat).map((p) => (
           <article key={p.id} className="group overflow-hidden rounded-3xl border border-border bg-card transition hover:-translate-y-1 hover:border-primary/50">
             <div className="aspect-square overflow-hidden bg-background">
               <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />

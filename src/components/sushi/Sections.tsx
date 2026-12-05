@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Bike, ChefHat, Clock, MapPin, Smartphone, Star } from "lucide-react";
 
 const steps = [
@@ -50,7 +51,7 @@ export function Sections() {
           ))}
         </div>
       </section>
-      <footer className="border-t border-border py-10 text-center text-sm text-muted-foreground">© 2026 Kaizen Sushi · Delivery de culinária japonesa</footer>
+      <footer className="border-t border-border py-10 text-center text-sm text-muted-foreground">© 2026 Kaizen Sushi · Delivery de culinária japonesa · <Link to="/admin" className="hover:text-foreground">Painel</Link></footer>
     </>
   );
 }
