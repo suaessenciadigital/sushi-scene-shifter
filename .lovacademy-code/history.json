@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T03:51:54.835Z",
+  "updated_at": "2026-12-06T03:52:04.408Z",
   "messages": [
     {
       "role": "user",
@@ -112,6 +112,10 @@
     {
       "role": "assistant",
       "text": "Substituí as representações verdes de wasabi por hot roll nos combos da hero, mantendo a animação e os estilos existentes."
+    },
+    {
+      "role": "assistant",
+      "text": "Alterações aplicadas no GitHub: src/components/sushi/Hero.tsx"
     }
   ]
 }
