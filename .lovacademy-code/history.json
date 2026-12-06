@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T03:30:28.763Z",
+  "updated_at": "2026-12-06T03:30:33.504Z",
   "messages": [
     {
       "role": "user",
@@ -50,6 +50,10 @@
     {
       "role": "assistant",
       "text": "Ajustei a hero para ocupar a altura visível da tela e caber melhor sem rolagem, inclusive em telas menores. Também troquei o gengibre flutuante do combo de salmão por wasabi, usando um elemento visual criado em CSS. As imagens, cores e seleção dos combos continuam ligadas aos dados existentes."
+    },
+    {
+      "role": "assistant",
+      "text": "Alterações aplicadas no GitHub: src/components/sushi/Hero.tsx"
     }
   ]
 }
