@@ -103,7 +103,7 @@ function ProductForm() {
   const [uploadError, setUploadError] = useState("");
   const add = useMutation({
     mutationFn: async () => {
-      const { error } = await supabase.from("products").insert({ name: form.name, description: form.description, price: Number(form.price.replace(",", ".")), category: form.category, image_url: image });
+      const { error } = await supabase.from("products").insert({ name: form.name.trim(), description: form.description, price: Number(form.price.replace(",", ".")), category: form.category, image_url: image });
       if (error) throw error;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["products"] }); setForm({ ...form, name: "", description: "", price: "" }); setImage(null); setPreview(null); },
@@ -128,6 +128,7 @@ function ProductForm() {
       <Button disabled={add.isPending || uploading} className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Adicionar ao cardápio</Button>
       {uploadError && <p role="alert" className="text-sm text-destructive">{uploadError}</p>}
       {uploading && <p className="text-sm text-muted-foreground">Enviando foto…</p>}
+      {add.isSuccess && <p className="text-sm text-primary">Produto cadastrado.</p>}
       {add.isError && <p className="text-sm text-destructive">Não foi possível salvar o produto.</p>}
     </form>
   );
@@ -143,6 +144,7 @@ function ProductList() {
   return (
     <section className={card}>
       <h2 className="text-xl font-semibold text-foreground">Produtos cadastrados</h2>
+      {del.isError && <p role="alert" className="mt-2 text-sm text-destructive">Não foi possível excluir o produto.</p>}
       {data.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">Nenhum produto cadastrado ainda.</p> : (
         <ul className="mt-4 divide-y divide-border">
           {data.map((p) => (

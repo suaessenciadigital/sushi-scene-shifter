@@ -34,3 +34,7 @@ use the editor.
 - Cart is client state in src/lib/cart.tsx persisted to localStorage; orders are not stored yet; why: first version without backend.
 - Hero themes per combo are applied as CSS variables (--h-*) on the hero section; why: lets each combo recolor everything with one switch.
 - Media images sit on pure black and use mix-blend-screen + radial masks to float over dark backgrounds; the site stays dark theme.
+
+- Admin access uses confirmed email invitations in a service-only table and separate user_roles; why: public signup must never grant administrator rights.
+- User profile fields live in profiles with own-user policies; why: profile edits cannot change access permissions.
+- Custom catalog and branding use Cloud tables; private media paths are stored and resolved to signed URLs through site-data.ts; why: image storage remains compatible with the workspace's private-bucket policy.
