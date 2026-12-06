@@ -74,7 +74,7 @@ export function Hero() {
 
       <AnimatePresence mode="sync">
         <motion.div key={combo.id} className="absolute inset-0">
-          {combo.floaters.map((src, i) => { const s = slots[i]; return s ? <Floater key={i} src={src} slot={s} i={i} mx={mx} my={my} /> : null; })}
+          {combo.floaters.filter((src) => !src.toLowerCase().includes("wasabi")).map((src, i) => { const s = slots[i]; return s ? <Floater key={i} src={src} slot={s} i={i} mx={mx} my={my} /> : null; })}
         </motion.div>
       </AnimatePresence>
 
