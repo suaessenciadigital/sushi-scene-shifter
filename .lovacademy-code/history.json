@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T03:42:05.886Z",
+  "updated_at": "2026-12-06T03:44:57.073Z",
   "messages": [
     {
       "role": "user",
@@ -90,6 +90,15 @@
     {
       "role": "assistant",
       "text": "É o wasabi. Ele foi colocado no lugar do gengibre no combo de salmão."
+    },
+    {
+      "role": "user",
+      "text": "em todas as partes que ele aparecer trocar o wasabi por um hot roll",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Troquei o wasabi flutuante por uma representação visual de hot roll em todos os combos da hero."
     }
   ]
 }
