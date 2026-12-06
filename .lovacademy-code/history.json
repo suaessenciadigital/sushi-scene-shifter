@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T14:23:10.030Z",
+  "updated_at": "2026-12-06T14:23:16.102Z",
   "messages": [
     {
       "role": "user",
@@ -161,6 +161,10 @@
     {
       "role": "assistant",
       "text": "Removi o wasabi flutuante da hero; os demais elementos e animações foram preservados."
+    },
+    {
+      "role": "assistant",
+      "text": "Alterações aplicadas no GitHub: src/components/sushi/Hero.tsx"
     }
   ]
 }
