@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T03:28:18.387Z",
+  "updated_at": "2026-12-06T03:30:28.763Z",
   "messages": [
     {
       "role": "user",
@@ -41,6 +41,15 @@
     {
       "role": "assistant",
       "text": "Entendi. No combo de salmão, é o gengibre que aparece abaixo do prato, à direita. Agora sei qual elemento você quer substituir."
+    },
+    {
+      "role": "user",
+      "text": "pode alterar e ajustar a hero",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Ajustei a hero para ocupar a altura visível da tela e caber melhor sem rolagem, inclusive em telas menores. Também troquei o gengibre flutuante do combo de salmão por wasabi, usando um elemento visual criado em CSS. As imagens, cores e seleção dos combos continuam ligadas aos dados existentes."
     }
   ]
 }
