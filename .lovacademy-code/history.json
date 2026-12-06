@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T14:23:16.102Z",
+  "updated_at": "2026-12-06T14:34:08.958Z",
   "messages": [
     {
       "role": "user",
@@ -165,6 +165,15 @@
     {
       "role": "assistant",
       "text": "Alterações aplicadas no GitHub: src/components/sushi/Hero.tsx"
+    },
+    {
+      "role": "user",
+      "text": "o wasabi que pedi para tirar continua no site e quando diminui a tela do dispositivo, tipo celular o imagem principal do combo na hero aparece em baixo da miniaturas dos combos é para aparecer acima das miniaturas e as primeiras frases da hero com informações do combo estão ficando atras do menu",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Corrigi a hero para remover o wasabi também quando ele é renderizado como condimento e reorganizei o conteúdo em telas pequenas: a imagem principal aparece antes das miniaturas, e o texto do combo fica abaixo do menu fixo. Preservei a disposição em desktop."
     }
   ]
 }
