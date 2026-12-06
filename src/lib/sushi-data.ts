@@ -54,22 +54,6 @@ export const combos: Combo[] = [
 
 export const categories = ["Combos", "Sashimi", "Nigiri", "Uramaki", "Temaki", "Hot Rolls", "Bebidas", "Sobremesas"];
 
-export const products: Product[] = [
-  ...combos,
-  { id: "sash-salmao", category: "Sashimi", name: "Sashimi de Salmão", desc: "10 fatias de salmão fresco.", price: 42.9, image: salmao },
-  { id: "sash-atum", category: "Sashimi", name: "Sashimi de Atum", desc: "10 fatias de atum vermelho.", price: 52.9, image: atum },
-  { id: "nig-salmao", category: "Nigiri", name: "Nigiri Salmão", desc: "4 unidades com arroz temperado.", price: 22.9, image: nigiri },
-  { id: "nig-skin", category: "Nigiri", name: "Nigiri Maçaricado", desc: "4 unidades de salmão flambado.", price: 25.9, image: nigiri },
-  { id: "ura-phila", category: "Uramaki", name: "Uramaki Philadelphia", desc: "8 peças, salmão e cream cheese.", price: 29.9, image: maki },
-  { id: "ura-avoc", category: "Uramaki", name: "Uramaki Avocado", desc: "8 peças com abacate e pepino.", price: 26.9, image: maki },
-  { id: "tem-salmao", category: "Temaki", name: "Temaki Salmão", desc: "Cone de nori com salmão e cebolinha.", price: 28.9, image: maki },
-  { id: "tem-spicy", category: "Temaki", name: "Temaki Spicy Atum", desc: "Atum picante e tobiko.", price: 31.9, image: maki },
-  { id: "hot-phila", category: "Hot Rolls", name: "Hot Philadelphia", desc: "10 peças empanadas com tarê.", price: 34.9, image: maki },
-  { id: "hot-banana", category: "Hot Rolls", name: "Hot Banana", desc: "Sobremesa empanada com canela.", price: 24.9, image: gengibre },
-  { id: "beb-cha", category: "Bebidas", name: "Chá Verde Gelado", desc: "500 ml, levemente adoçado.", price: 9.9, image: wasabi },
-  { id: "beb-sake", category: "Bebidas", name: "Saquê Junmai", desc: "300 ml, servido gelado.", price: 39.9, image: shoyu },
-  { id: "sob-mochi", category: "Sobremesas", name: "Mochi de Matcha", desc: "3 unidades artesanais.", price: 18.9, image: wasabi },
-  { id: "sob-tempura", category: "Sobremesas", name: "Sorvete Tempura", desc: "Sorvete de baunilha empanado.", price: 21.9, image: gengibre },
-];
+export const products: Product[] = [...combos];
 
 export const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
