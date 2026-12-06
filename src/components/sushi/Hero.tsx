@@ -17,9 +17,10 @@ function Floater({ src, slot, i, mx, my }: { src: string; slot: (typeof slots)[n
   const x = useTransform(mx, (v) => v * slot.depth);
   const y = useTransform(my, (v) => v * slot.depth);
   const isSalmonGinger = src.toLowerCase().includes("gengibre");
+  const isWasabi = src.toLowerCase().includes("wasabi");
   return (
     <motion.div className="pointer-events-none absolute" style={{ left: slot.x, top: slot.y, x, y, width: slot.size, height: slot.size }}>
-      {isSalmonGinger ? (
+      {isSalmonGinger || isWasabi ? (
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 0, scale: 0.4, rotate: slot.rot - 60 }}
@@ -29,8 +30,19 @@ function Floater({ src, slot, i, mx, my }: { src: string; slot: (typeof slots)[n
           className="relative h-full w-full"
           style={{ filter: "drop-shadow(0 8px 18px rgb(0 0 0 / 0.35))" }}
         >
-          <span className="absolute left-[27%] top-[35%] h-[42%] w-[50%] rotate-[-18deg] rounded-[55%_45%_60%_40%] bg-gradient-to-br from-lime-200 via-green-500 to-green-800 shadow-[inset_-8px_-8px_12px_rgb(0_0_0_/_0.28),inset_5px_5px_8px_rgb(255_255_255_/_0.45)]" />
-          <span className="absolute left-[35%] top-[27%] h-[30%] w-[38%] rotate-[18deg] rounded-[55%_45%_60%_40%] bg-gradient-to-br from-lime-100 via-green-400 to-green-700 shadow-[inset_-5px_-5px_8px_rgb(0_0_0_/_0.25),inset_4px_4px_6px_rgb(255_255_255_/_0.4)]" />
+          {isWasabi ? (
+            <>
+              <span className="absolute left-[24%] top-[32%] h-[46%] w-[52%] rotate-[-18deg] rounded-[42%] border-[5px] border-amber-950 bg-gradient-to-br from-amber-100 via-orange-300 to-amber-800 shadow-[inset_-8px_-8px_12px_rgb(0_0_0_/_0.3),inset_5px_5px_8px_rgb(255_255_255_/_0.5)]" />
+              <span className="absolute left-[32%] top-[38%] h-[34%] w-[36%] rotate-[-18deg] rounded-full border-[5px] border-orange-100 bg-gradient-to-br from-white via-rose-100 to-rose-300 shadow-[inset_-4px_-4px_7px_rgb(0_0_0_/_0.2)]" />
+              <span className="absolute left-[42%] top-[45%] h-[19%] w-[16%] rotate-[-18deg] rounded-full bg-orange-500 shadow-[inset_-2px_-2px_4px_rgb(0_0_0_/_0.2)]" />
+              <span className="absolute left-[29%] top-[35%] h-[7%] w-[7%] rounded-full bg-amber-50" />
+            </>
+          ) : (
+            <>
+              <span className="absolute left-[27%] top-[35%] h-[42%] w-[50%] rotate-[-18deg] rounded-[55%_45%_60%_40%] bg-gradient-to-br from-lime-200 via-green-500 to-green-800 shadow-[inset_-8px_-8px_12px_rgb(0_0_0_/_0.28),inset_5px_5px_8px_rgb(255_255_255_/_0.45)]" />
+              <span className="absolute left-[35%] top-[27%] h-[30%] w-[38%] rotate-[18deg] rounded-[55%_45%_60%_40%] bg-gradient-to-br from-lime-100 via-green-400 to-green-700 shadow-[inset_-5px_-5px_8px_rgb(0_0_0_/_0.25),inset_4px_4px_6px_rgb(255_255_255_/_0.4)]" />
+            </>
+          )}
         </motion.div>
       ) : (
         <motion.img
