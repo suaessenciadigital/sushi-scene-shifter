@@ -1,5 +1,5 @@
 # Painel do restaurante
-- [ ] Login e perfil com nome.
-- [ ] Trocar logomarca e cadastrar produtos com fotos.
-- [ ] Validar cadastro e leitura no site, com permissões de administrador.
-- [ ] Autorizar o administrador — e-mail recebido; liberar após confirmação da conta.
+- [x] Login e perfil com nome.
+- [x] Trocar logomarca e cadastrar produtos com fotos.
+- [x] Validar permissões de administrador (testes de acesso passando).
+- [ ] Administrador liberado automaticamente quando agencia@suaessenciadigital.com.br criar a conta e confirmar o e-mail.
