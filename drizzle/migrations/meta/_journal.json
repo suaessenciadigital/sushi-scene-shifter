@@ -36,6 +36,13 @@
       "when": 1796526660510,
       "tag": "0004_tighten_public_read_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796566137162,
+      "tag": "0005_migration",
+      "breakpoints": true
     }
   ]
 }

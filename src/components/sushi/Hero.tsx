@@ -17,10 +17,9 @@ function Floater({ src, slot, i, mx, my }: { src: string; slot: (typeof slots)[n
   const x = useTransform(mx, (v) => v * slot.depth);
   const y = useTransform(my, (v) => v * slot.depth);
   const isSalmonGinger = src.toLowerCase().includes("gengibre");
-  const isWasabi = src.toLowerCase().includes("wasabi");
-  return (
+    return (
     <motion.div className="pointer-events-none absolute" style={{ left: slot.x, top: slot.y, x, y, width: slot.size, height: slot.size }}>
-      {isSalmonGinger || isWasabi ? (
+      {isSalmonGinger ? (
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 0, scale: 0.4, rotate: slot.rot - 60 }}
@@ -30,19 +29,10 @@ function Floater({ src, slot, i, mx, my }: { src: string; slot: (typeof slots)[n
           className="relative h-full w-full"
           style={{ filter: "drop-shadow(0 8px 18px rgb(0 0 0 / 0.35))" }}
         >
-          {isWasabi ? (
-            <>
-              <span className="absolute left-[24%] top-[32%] h-[46%] w-[52%] rotate-[-18deg] rounded-[42%] border-[5px] border-amber-950 bg-gradient-to-br from-amber-100 via-orange-300 to-amber-800 shadow-[inset_-8px_-8px_12px_rgb(0_0_0_/_0.3),inset_5px_5px_8px_rgb(255_255_255_/_0.5)]" />
-              <span className="absolute left-[32%] top-[38%] h-[34%] w-[36%] rotate-[-18deg] rounded-full border-[5px] border-orange-100 bg-gradient-to-br from-white via-rose-100 to-rose-300 shadow-[inset_-4px_-4px_7px_rgb(0_0_0_/_0.2)]" />
-              <span className="absolute left-[42%] top-[45%] h-[19%] w-[16%] rotate-[-18deg] rounded-full bg-orange-500 shadow-[inset_-2px_-2px_4px_rgb(0_0_0_/_0.2)]" />
-              <span className="absolute left-[29%] top-[35%] h-[7%] w-[7%] rounded-full bg-amber-50" />
-            </>
-          ) : (
-            <>
+                      <>
               <span className="absolute left-[27%] top-[35%] h-[42%] w-[50%] rotate-[-18deg] rounded-[55%_45%_60%_40%] bg-gradient-to-br from-lime-200 via-green-500 to-green-800 shadow-[inset_-8px_-8px_12px_rgb(0_0_0_/_0.28),inset_5px_5px_8px_rgb(255_255_255_/_0.45)]" />
               <span className="absolute left-[35%] top-[27%] h-[30%] w-[38%] rotate-[18deg] rounded-[55%_45%_60%_40%] bg-gradient-to-br from-lime-100 via-green-400 to-green-700 shadow-[inset_-5px_-5px_8px_rgb(0_0_0_/_0.25),inset_4px_4px_6px_rgb(255_255_255_/_0.4)]" />
             </>
-          )}
         </motion.div>
       ) : (
         <motion.img
@@ -95,11 +85,12 @@ export function Hero() {
         </motion.span>
       </AnimatePresence>
 
-      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-8 px-6 pb-28 pt-24 sm:pb-32 sm:pt-28 lg:grid-cols-2">
+      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-8 px-6 pb-12 pt-24 lg:grid-cols-2 lg:pt-20">
+        <div className="lg:-mt-10">
         <AnimatePresence mode="wait">
-          <motion.div key={combo.id} initial="hidden" animate="show" exit="hidden" variants={{ show: { transition: { staggerChildren: 0.08 } } }}>
+        <motion.div key={combo.id} initial="hidden" animate="show" exit="hidden" variants={{ show: { transition: { staggerChildren: 0.08 } } }}>
             {[
-              <p key="a" className="text-xs uppercase tracking-[0.5em] text-(--h-accent)">{combo.pieces} peças · {combo.tagline}</p>,
+              <p key="a" className="mt-0 text-xs uppercase tracking-[0.5em] text-(--h-accent)">{combo.pieces} peças · {combo.tagline}</p>,
               <h1 key="b" className="mt-4 font-display text-6xl leading-[0.95] md:text-8xl">{combo.name}</h1>,
               <p key="c" className="mt-6 max-w-md text-lg opacity-80">{combo.desc}</p>,
               <div key="d" className="mt-8 flex flex-wrap items-center gap-6">
@@ -113,6 +104,19 @@ export function Hero() {
             ))}
           </motion.div>
         </AnimatePresence>
+      <div className="relative z-20 mt-10 grid max-w-xl grid-cols-4 gap-2 sm:grid-cols-2 sm:gap-3">
+          {combos.map((c, i) => (
+            <button key={c.id} onClick={() => setIdx(i)} aria-pressed={i === idx} aria-label={c.name}
+              className={`group flex min-w-0 items-center gap-3 rounded-2xl border p-2 pr-4 backdrop-blur-md transition ${i === idx ? "border-(--h-accent) bg-(--h-text)/15" : "border-(--h-text)/15 bg-(--h-text)/5 hover:bg-(--h-text)/10"}`}>
+              <img src={c.image} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
+              <span className="hidden min-w-0 text-left sm:block">
+                <span className="block truncate text-sm font-semibold">{c.name}</span>
+                <span className="block text-xs opacity-60">{brl(c.price)}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+  </div>
 
         <motion.div style={{ x: plateX, y: plateY }} className="relative mx-auto aspect-square w-full max-w-xl">
           <AnimatePresence mode="wait">
@@ -124,18 +128,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-4 z-20 mx-auto flex max-w-3xl justify-center gap-3 px-4 sm:bottom-8">
-        {combos.map((c, i) => (
-          <button key={c.id} onClick={() => setIdx(i)} aria-pressed={i === idx} aria-label={c.name}
-            className={`group flex min-w-0 flex-1 items-center gap-3 rounded-2xl border p-2 pr-4 backdrop-blur-md transition ${i === idx ? "border-(--h-accent) bg-(--h-text)/15" : "border-(--h-text)/15 bg-(--h-text)/5 hover:bg-(--h-text)/10"}`}>
-            <img src={c.image} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
-            <span className="hidden min-w-0 text-left sm:block">
-              <span className="block truncate text-sm font-semibold">{c.name}</span>
-              <span className="block text-xs opacity-60">{brl(c.price)}</span>
-            </span>
-          </button>
-        ))}
-      </div>
     </section>
   );
 }

@@ -83,6 +83,40 @@ export type Database = {
         }
         Relationships: []
       }
+      reservations: {
+        Row: {
+          created_at: string
+          guests: number
+          id: string
+          name: string
+          notes: string | null
+          phone: string
+          reserved_date: string
+          reserved_time: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          guests: number
+          id?: string
+          name: string
+          notes?: string | null
+          phone: string
+          reserved_date: string
+          reserved_time: string
+        }
+        Update: {
+          created_at?: string
+          guests?: number
+          id?: string
+          name?: string
+          notes?: string | null
+          phone?: string
+          reserved_date?: string
+          reserved_time?: string
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           brand_name: string

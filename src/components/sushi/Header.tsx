@@ -16,8 +16,9 @@ export function Header() {
         </a>
         <nav className="hidden gap-8 text-sm text-foreground/80 md:flex">
           <a href="#cardapio" className="hover:text-primary">Cardápio</a>
-          <a href="#como-funciona" className="hover:text-primary">Como funciona</a>
-          <a href="#entrega" className="hover:text-primary">Entrega</a>
+          <a href="#sobre" className="hover:text-primary">Sobre</a>
+          <a href="#avaliacoes" className="hover:text-primary">Avaliações</a>
+          <a href="#reserva" className="hover:text-primary">Reservas</a>
         </nav>
         <button onClick={() => setOpen(true)} aria-label="Abrir carrinho" className="relative rounded-full bg-primary p-3 text-primary-foreground">
           <ShoppingBag className="h-5 w-5" />

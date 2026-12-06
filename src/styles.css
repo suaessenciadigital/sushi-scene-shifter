@@ -72,6 +72,13 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-washi: var(--washi);
+  --color-washi-foreground: var(--washi-foreground);
+  --color-washi-muted: var(--washi-muted);
+  --color-sumi: var(--sumi);
+  --color-wine: var(--wine);
+  --color-wine-foreground: var(--wine-foreground);
+  --color-gold: var(--gold);
 }
 
 :root {
@@ -162,3 +169,13 @@
 }
 html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
+
+:root {
+  --washi: oklch(0.94 0.02 80);
+  --washi-foreground: oklch(0.18 0.02 40);
+  --washi-muted: oklch(0.45 0.03 50);
+  --sumi: oklch(0.09 0.008 40);
+  --wine: oklch(0.22 0.07 18);
+  --wine-foreground: oklch(0.95 0.02 60);
+  --gold: oklch(0.8 0.12 80);
+}

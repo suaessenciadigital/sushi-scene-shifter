@@ -5,9 +5,9 @@ import gold from "@/assets/combo-gold.jpg";
 import nigiri from "@/assets/f-nigiri.jpg";
 import maki from "@/assets/f-maki.jpg";
 import hashi from "@/assets/f-hashi.jpg";
-import wasabi from "@/assets/f-wasabi.jpg";
 import gengibre from "@/assets/f-gengibre.jpg";
 import shoyu from "@/assets/f-shoyu.jpg";
+import hotroll from "@/assets/f-hotroll.jpg";
 
 export type Product = { id: string; name: string; desc: string; price: number; image: string; category: string };
 
@@ -27,21 +27,21 @@ export const combos: Combo[] = [
     tagline: "O clássico em tons de coral", desc: "Nigiris, uramakis e sashimi de salmão fresco.",
     price: 89.9, image: salmao,
     theme: { bg1: "oklch(0.28 0.09 40)", bg2: "oklch(0.12 0.03 30)", glow: "oklch(0.72 0.17 45)", text: "oklch(0.96 0.03 60)", accent: "oklch(0.75 0.16 50)" },
-    floaters: [nigiri, maki, gengibre, hashi, shoyu, wasabi],
+    floaters: [nigiri, maki, gengibre, hashi, shoyu, hotroll],
   },
   {
     id: "combo-atum", category: "Combos", name: "Atum Imperial", kanji: "鮪", pieces: 20,
     tagline: "Intenso, profundo, rubi", desc: "Atum bluefin em nigiri, sashimi e spicy rolls com tobiko.",
     price: 109.9, image: atum,
     theme: { bg1: "oklch(0.25 0.1 15)", bg2: "oklch(0.1 0.03 10)", glow: "oklch(0.6 0.2 20)", text: "oklch(0.95 0.02 20)", accent: "oklch(0.68 0.2 22)" },
-    floaters: [shoyu, maki, hashi, wasabi, nigiri, gengibre],
+    floaters: [shoyu, maki, hashi, hotroll, nigiri, gengibre],
   },
   {
     id: "combo-veg", category: "Combos", name: "Jardim Zen", kanji: "緑", pieces: 22,
     tagline: "Leve, fresco, vegetal", desc: "Abacate, pepino, aspargos e edamame em peças delicadas.",
     price: 74.9, image: veg,
     theme: { bg1: "oklch(0.27 0.07 150)", bg2: "oklch(0.11 0.03 160)", glow: "oklch(0.72 0.17 140)", text: "oklch(0.96 0.03 130)", accent: "oklch(0.8 0.17 135)" },
-    floaters: [wasabi, maki, gengibre, hashi, wasabi, shoyu],
+    floaters: [hotroll, maki, gengibre, hashi, hotroll, shoyu],
   },
   {
     id: "combo-gold", category: "Combos", name: "Premium Dourado", kanji: "金", pieces: 18,
@@ -57,3 +57,13 @@ export const categories = ["Combos", "Sashimi", "Nigiri", "Uramaki", "Temaki", "
 export const products: Product[] = [...combos];
 
 export const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+export const store = {
+  address: "Rua dos Pinheiros, 1240 — Pinheiros, São Paulo — SP, 05422-001",
+  phone: "(11) 3456-7890",
+  phoneHref: "tel:+551134567890",
+  hours: [
+    ["Segunda", "Fechado"], ["Terça", "18h – 23h30"], ["Quarta", "18h – 23h30"], ["Quinta", "18h – 23h30"],
+    ["Sexta", "18h – 00h"], ["Sábado", "12h – 15h · 18h – 00h"], ["Domingo", "12h – 15h · 18h – 23h"],
+  ] as const,
+};

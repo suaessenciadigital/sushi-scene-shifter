@@ -12,7 +12,7 @@ export function Menu() {
   const { data: extra = [] } = useQuery(dbProductsQuery);
   const all = [...extra.map((p) => ({ id: p.id, name: p.name, desc: p.description, price: Number(p.price), category: p.category, image: p.image_url ?? fallback })), ...products];
   return (
-    <section id="cardapio" className="mx-auto max-w-7xl px-6 py-24">
+    <section id="cardapio" className="bg-sumi py-28"><div className="mx-auto max-w-7xl px-6">
       <p className="text-xs uppercase tracking-[0.4em] text-primary">Cardápio</p>
       <h2 className="mt-3 font-display text-5xl text-foreground">Feito na hora, entregue fresco</h2>
       <div className="mt-10 flex gap-2 overflow-x-auto pb-2">
@@ -37,6 +37,6 @@ export function Menu() {
           </article>
         ))}
       </div>
-    </section>
+    </div></section>
   );
 }
