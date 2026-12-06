@@ -16,17 +16,33 @@ const slots = [
 function Floater({ src, slot, i, mx, my }: { src: string; slot: (typeof slots)[number]; i: number; mx: MotionValue<number>; my: MotionValue<number> }) {
   const x = useTransform(mx, (v) => v * slot.depth);
   const y = useTransform(my, (v) => v * slot.depth);
+  const isSalmonGinger = src.toLowerCase().includes("gengibre");
   return (
     <motion.div className="pointer-events-none absolute" style={{ left: slot.x, top: slot.y, x, y, width: slot.size, height: slot.size }}>
-      <motion.img
-        src={src} alt="" aria-hidden
-        initial={{ opacity: 0, scale: 0.4, rotate: slot.rot - 60 }}
-        animate={{ opacity: 1, scale: 1, rotate: [slot.rot, slot.rot + 12, slot.rot], y: [0, -24, 0] }}
-        exit={{ opacity: 0, scale: 0.3, rotate: slot.rot + 60 }}
-        transition={{ opacity: { duration: 0.6, delay: i * 0.06 }, scale: { duration: 0.8, delay: i * 0.06 }, rotate: { duration: slot.dur, repeat: Infinity, ease: "easeInOut" }, y: { duration: slot.dur / 2, repeat: Infinity, ease: "easeInOut" } }}
-        className="h-full w-full object-cover mix-blend-screen [mask-image:radial-gradient(circle,black_45%,transparent_70%)]"
-        style={{ filter: slot.depth < 20 ? "blur(2px)" : "none" }}
-      />
+      {isSalmonGinger ? (
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.4, rotate: slot.rot - 60 }}
+          animate={{ opacity: 1, scale: 1, rotate: [slot.rot, slot.rot + 12, slot.rot], y: [0, -24, 0] }}
+          exit={{ opacity: 0, scale: 0.3, rotate: slot.rot + 60 }}
+          transition={{ opacity: { duration: 0.6, delay: i * 0.06 }, scale: { duration: 0.8, delay: i * 0.06 }, rotate: { duration: slot.dur, repeat: Infinity, ease: "easeInOut" }, y: { duration: slot.dur / 2, repeat: Infinity, ease: "easeInOut" } }}
+          className="relative h-full w-full"
+          style={{ filter: "drop-shadow(0 8px 18px rgb(0 0 0 / 0.35))" }}
+        >
+          <span className="absolute left-[27%] top-[35%] h-[42%] w-[50%] rotate-[-18deg] rounded-[55%_45%_60%_40%] bg-gradient-to-br from-lime-200 via-green-500 to-green-800 shadow-[inset_-8px_-8px_12px_rgb(0_0_0_/_0.28),inset_5px_5px_8px_rgb(255_255_255_/_0.45)]" />
+          <span className="absolute left-[35%] top-[27%] h-[30%] w-[38%] rotate-[18deg] rounded-[55%_45%_60%_40%] bg-gradient-to-br from-lime-100 via-green-400 to-green-700 shadow-[inset_-5px_-5px_8px_rgb(0_0_0_/_0.25),inset_4px_4px_6px_rgb(255_255_255_/_0.4)]" />
+        </motion.div>
+      ) : (
+        <motion.img
+          src={src} alt="" aria-hidden
+          initial={{ opacity: 0, scale: 0.4, rotate: slot.rot - 60 }}
+          animate={{ opacity: 1, scale: 1, rotate: [slot.rot, slot.rot + 12, slot.rot], y: [0, -24, 0] }}
+          exit={{ opacity: 0, scale: 0.3, rotate: slot.rot + 60 }}
+          transition={{ opacity: { duration: 0.6, delay: i * 0.06 }, scale: { duration: 0.8, delay: i * 0.06 }, rotate: { duration: slot.dur, repeat: Infinity, ease: "easeInOut" }, y: { duration: slot.dur / 2, repeat: Infinity, ease: "easeInOut" } }}
+          className="h-full w-full object-cover mix-blend-screen [mask-image:radial-gradient(circle,black_45%,transparent_70%)]"
+          style={{ filter: slot.depth < 20 ? "blur(2px)" : "none" }}
+        />
+      )}
     </motion.div>
   );
 }
@@ -49,7 +65,7 @@ export function Hero() {
   const vars = { "--h-bg1": t.bg1, "--h-bg2": t.bg2, "--h-glow": t.glow, "--h-text": t.text, "--h-accent": t.accent } as CSSProperties;
 
   return (
-    <section id="inicio" style={vars} className="relative min-h-screen overflow-hidden text-(--h-text) transition-[color] duration-700">
+    <section id="inicio" style={vars} className="relative min-h-[100svh] overflow-hidden text-(--h-text) transition-[color] duration-700">
       <motion.div className="absolute inset-0" animate={{ background: `radial-gradient(ellipse at 65% 45%, ${t.bg1} 0%, ${t.bg2} 70%)` }} transition={{ duration: 1 }} />
       <motion.div className="absolute left-1/2 top-1/2 h-[60vw] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-3xl" animate={{ backgroundColor: t.glow, scale: [1, 1.1, 1] }} transition={{ backgroundColor: { duration: 1 }, scale: { duration: 6, repeat: Infinity } }} />
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.07]" />
@@ -67,7 +83,7 @@ export function Hero() {
         </motion.span>
       </AnimatePresence>
 
-      <div className="relative z-10 mx-auto grid min-h-screen max-w-7xl items-center gap-8 px-6 pb-40 pt-28 lg:grid-cols-2">
+      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-8 px-6 pb-28 pt-24 sm:pb-32 sm:pt-28 lg:grid-cols-2">
         <AnimatePresence mode="wait">
           <motion.div key={combo.id} initial="hidden" animate="show" exit="hidden" variants={{ show: { transition: { staggerChildren: 0.08 } } }}>
             {[
@@ -96,7 +112,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-8 z-20 mx-auto flex max-w-3xl justify-center gap-3 px-4">
+      <div className="absolute inset-x-0 bottom-4 z-20 mx-auto flex max-w-3xl justify-center gap-3 px-4 sm:bottom-8">
         {combos.map((c, i) => (
           <button key={c.id} onClick={() => setIdx(i)} aria-pressed={i === idx} aria-label={c.name}
             className={`group flex min-w-0 flex-1 items-center gap-3 rounded-2xl border p-2 pr-4 backdrop-blur-md transition ${i === idx ? "border-(--h-accent) bg-(--h-text)/15" : "border-(--h-text)/15 bg-(--h-text)/5 hover:bg-(--h-text)/10"}`}>
