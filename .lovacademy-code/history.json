@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06T03:17:31.020Z",
+  "messages": [
+    {
+      "role": "user",
+      "text": "tire todos os produtos exeto os combos, irei cadastrar pelo painel os novos produtos",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "Removi os produtos de exemplo do cardápio. Os quatro combos continuam disponíveis, e os novos produtos poderão ser cadastrados pelo painel."
+    }
+  ]
+}
