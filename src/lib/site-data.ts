@@ -1,37 +1,38 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export async function mediaUrl(path: string | null) {
+  if (!path || !path.startsWith("media/")) return path;
+  const { data, error } = await supabase.storage.from("media").createSignedUrl(path.slice(6), 3600);
+  if (error) throw error;
+  return data.signedUrl;
+}
+
 export const settingsQuery = queryOptions({
-  queryKey: ["site_settings"],
+  queryKey: ["site_settings"], staleTime: 60000, refetchInterval: 1800000,
   queryFn: async () => {
     const { data, error } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle();
     if (error) throw error;
-    return data;
+    return data ? { ...data, logo_url: await mediaUrl(data.logo_url), logo_path: data.logo_url } : null;
   },
 });
 
 export const dbProductsQuery = queryOptions({
-  queryKey: ["products"],
+  queryKey: ["products"], staleTime: 60000, refetchInterval: 1800000,
   queryFn: async () => {
     const { data, error } = await supabase.from("products").select("*").order("created_at", { ascending: false });
     if (error) throw error;
-    return data ?? [];
+    return Promise.all((data ?? []).map(async p => ({ ...p, image_url: await mediaUrl(p.image_url) })));
   },
 });
 
-/** Reads an image file and returns a compressed data URL (max side in px). */
-export function fileToDataUrl(file: File, max = 700): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
-      c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
-      resolve(c.toDataURL(file.type === "image/png" ? "image/png" : "image/jpeg", 0.85));
-      URL.revokeObjectURL(img.src);
-    };
-    img.onerror = reject;
-    img.src = URL.createObjectURL(file);
-  });
+export async function uploadImage(file: File) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+    throw new Error("Escolha uma imagem PNG, JPG ou WebP de até 5 MB.");
+  }
+  const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage.from("media").upload(path, file, { contentType: file.type });
+  if (error) throw new Error("Não foi possível enviar a imagem. Tente novamente.");
+  return { path: `media/${path}`, url: await mediaUrl(`media/${path}`) };
 }

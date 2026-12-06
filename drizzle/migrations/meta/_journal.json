@@ -8,6 +8,27 @@
       "when": 1796505661661,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796516802782,
+      "tag": "0001_secure_admin_and_public_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796516832968,
+      "tag": "0002_restaurant_user_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796516853253,
+      "tag": "0003_authorized_restaurant_admin",
+      "breakpoints": true
     }
   ]
 }
