@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T03:17:35.303Z",
+  "updated_at": "2026-12-06T03:24:01.212Z",
   "messages": [
     {
       "role": "user",
@@ -14,6 +14,15 @@
     {
       "role": "assistant",
       "text": "Alterações aplicadas no GitHub: src/lib/sushi-data.ts"
+    },
+    {
+      "role": "user",
+      "text": "nas imagens flutuando na hero tem uma rosa que não da para entender o que é tire ela e coloque outra coisa que pareça mais com algun condimento utilizado na culinaria japonesa e quero que  a hero seja 100 full, estou tendo que rolar para baixo para ver mais conteudo da hero",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "A rosa está vindo do item `gengibre` entre os elementos flutuantes dos combos. Para trocar por um condimento japonês sem afetar o cardápio, preciso ver as imagens disponíveis e identificar qual delas representa melhor esse ingrediente. Também preciso ajustar a altura da hero para caber na tela; como ela usa `min-h-screen` e ainda reserva espaço para o conteúdo e os seletores dos combos, a mudança precisa considerar esses elementos juntos.\n\nNenhuma alteração foi publicada no GitHub."
     }
   ]
 }
