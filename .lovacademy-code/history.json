@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T04:05:01.881Z",
+  "updated_at": "2026-12-06T04:06:18.533Z",
   "messages": [
     {
       "role": "user",
@@ -134,6 +134,15 @@
     {
       "role": "assistant",
       "text": "Para implementar o bloco com dados realmente dinâmicos e reservas confirmadas, preciso verificar como os campos da unidade são tipados e editados no projeto. O endereço, o telefone e a localização da loja também não aparecem nos arquivos enviados. Vou buscar o código necessário antes de montar a alteração.\n\nNenhuma alteração foi publicada no GitHub."
+    },
+    {
+      "role": "user",
+      "text": "faça todo esse conteudo ficticio",
+      "attachments": []
+    },
+    {
+      "role": "assistant",
+      "text": "O conteúdo atualmente visível já usa dados fictícios de demonstração, como combos, avaliações, horários e etapas de entrega. Os produtos personalizados, a marca e o logo vêm do Supabase, então não dá para transformá-los com segurança sem saber se você quer remover essa integração ou apenas substituir o conteúdo de demonstração. Especifique qual opção deseja.\n\nNenhuma alteração foi publicada no GitHub."
     }
   ]
 }
